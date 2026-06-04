@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Consent Location Share</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="workspace" id="homeView" hidden>
+        <div class="panel main-panel">
+          <div class="section-heading">
+            <p class="eyebrow">Location request</p>
+            <h1>Create a consent link</h1>
+          </div>
+
+          <form id="requestForm" class="form-grid">
+            <label class="field">
+              <span>International phone number</span>
+              <input id="phoneInput" name="phone" type="tel" autocomplete="tel" placeholder="+1 555 123 4567" required>
+            </label>
+
+            <label class="field">
+              <span>Short note</span>
+              <input id="noteInput" name="note" maxlength="140" placeholder="Example: Please share your current location">
+            </label>
+
+            <button class="primary-button" type="submit">Create request</button>
+          </form>
+        </div>
+
+        <aside class="panel status-panel" id="createdPanel" hidden>
+          <div class="section-heading">
+            <p class="eyebrow">Pending consent</p>
+            <h2>Send this link</h2>
+          </div>
+
+          <div class="copy-row">
+            <input id="shareLinkInput" readonly>
+            <button id="copyLinkButton" class="secondary-button" type="button">Copy</button>
+          </div>
+
+          <div class="action-row">
+            <a id="smsLink" class="primary-button" href="#">Open SMS</a>
+            <a id="whatsAppLink" class="secondary-button" href="#" target="_blank" rel="noreferrer">WhatsApp</a>
+          </div>
+
+          <div class="request-status" id="homeStatus"></div>
+          <div class="map-action-row" id="homeMapActions" hidden>
+            <a id="homeMapsButton" class="primary-button" href="#" target="_blank" rel="noreferrer">Open pin</a>
+            <a id="homeSatelliteButton" class="secondary-button" href="#" target="_blank" rel="noreferrer">Satellite view</a>
+          </div>
+        </aside>
+      </section>
+
+      <section class="workspace compact" id="shareView" hidden>
+        <div class="panel main-panel">
+          <div class="section-heading">
+            <p class="eyebrow">Location share</p>
+            <h1>Share your current location</h1>
+          </div>
+
+          <p class="body-copy" id="shareNote"></p>
+
+          <button class="primary-button" id="shareLocationButton" type="button">Share location</button>
+          <div class="request-status" id="shareStatus"></div>
+        </div>
+      </section>
+
+      <section class="workspace compact" id="requestView" hidden>
+        <div class="panel main-panel">
+          <div class="section-heading">
+            <p class="eyebrow">Request status</p>
+            <h1>Waiting for location</h1>
+          </div>
+
+          <div class="request-status" id="requestStatus"></div>
+          <div class="map-action-row" id="mapActions" hidden>
+            <a id="mapsButton" class="primary-button" href="#" target="_blank" rel="noreferrer">Open pin</a>
+            <a id="satelliteButton" class="secondary-button" href="#" target="_blank" rel="noreferrer">Satellite view</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>

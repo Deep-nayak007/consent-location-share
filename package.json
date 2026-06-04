@@ -1,0 +1,12 @@
+{
+  "name": "consent-location-share",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A consent-based location sharing app that opens shared coordinates in Google Maps.",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
