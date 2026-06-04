@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: consent-location-share
+    runtime: node
+    plan: free
+    region: oregon
+    branch: main
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /healthz
