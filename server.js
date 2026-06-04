@@ -5,6 +5,7 @@ const path = require("path");
 const { URL } = require("url");
 
 const PORT = Number(process.env.PORT || 5173);
+const HOST = process.env.HOST || "0.0.0.0";
 const PUBLIC_DIR = path.join(__dirname, "public");
 const DATA_DIR = path.join(__dirname, "data");
 const DATA_FILE = path.join(DATA_DIR, "requests.json");
@@ -325,6 +326,11 @@ async function handleApi(request, response, url) {
 const server = http.createServer((request, response) => {
   const url = new URL(request.url, `http://${request.headers.host || "localhost"}`);
 
+  if (request.method === "GET" && url.pathname === "/healthz") {
+    sendJson(response, 200, { status: "ok" });
+    return;
+  }
+
   if (url.pathname.startsWith("/api/")) {
     handleApi(request, response, url).catch(error => {
       sendJson(response, 500, { error: error.message || "Server error" });
@@ -335,7 +341,7 @@ const server = http.createServer((request, response) => {
   serveStatic(response, url.pathname);
 });
 
-server.listen(PORT, () => {
+server.listen(PORT, HOST, () => {
   ensureDataFile();
-  console.log(`Consent location app running at http://localhost:${PORT}`);
+  console.log(`Consent location app running at http://${HOST}:${PORT}`);
 });

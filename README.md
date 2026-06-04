@@ -16,10 +16,31 @@ Open:
 http://localhost:5173
 ```
 
+## Deploy on Render
+
+Use a Render Web Service because this app has a Node.js backend.
+
+1. Open Render and choose **New > Web Service**.
+2. Connect this GitHub repo: `Deep-nayak007/consent-location-share`.
+3. Use these settings:
+
+```text
+Language: Node
+Branch: main
+Build Command: npm install
+Start Command: npm start
+Health Check Path: /healthz
+```
+
+4. Click **Create Web Service**.
+5. When deployment finishes, open the `https://...onrender.com` URL.
+6. Create a location request and send the generated consent link to your friend.
+
 ## Notes
 
 - Phone numbers are normalized to E.164 format, such as `+15551234567` or `+919876543210`.
 - After consent, the app provides both a Google Maps pin link and a satellite-view link.
 - Browser geolocation works on `localhost`; sharing with another phone normally requires deploying the app to an HTTPS URL.
 - Requests are saved locally in `data/requests.json`.
+- On free hosting, saved requests can disappear after redeploys or restarts because the local filesystem is temporary.
 - Google Maps links use the official Maps URLs format with `api=1`.
