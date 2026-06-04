@@ -20,6 +20,8 @@ http://localhost:5173
 
 Use a Render Web Service because this app has a Node.js backend.
 
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/Deep-nayak007/consent-location-share)
+
 1. Open Render and choose **New > Web Service**.
 2. Connect this GitHub repo: `Deep-nayak007/consent-location-share`.
 3. Use these settings:
